@@ -1,0 +1,22 @@
+{
+  "id": "CFG-0402.001",
+  "name": "polkit-rules",
+  "submodule_dir": "submodules/CFG-0402.001-polkit-rules",
+  "repository": "https://github.com/Kdacones94/CFG-0402.001-polkit-rules.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Users, Groups & Auth",
+  "action": "Configure",
+  "subsystem": "04",
+  "task": "02",
+  "variant": "001",
+  "dependencies": [
+    "polkitd",
+    "gawk",
+    "coreutils",
+    "grep",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}

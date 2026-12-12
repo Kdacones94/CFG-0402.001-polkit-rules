@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for CFG-0402.001-polkit-rules
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

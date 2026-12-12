@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0402.001 Deploys a scoped polkit status rule and audits /etc/polkit-1/rules.d for broad Result.YES grants.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0402.001
+EnvironmentFile=-/etc/default/CFG-0402.001-polkit-rules
+ExecStart=/usr/local/sbin/CFG-0402.001-polkit-rules.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/polkit-1/rules.d /var/log/CFG-0402.001 /var/lib/CFG-0402.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

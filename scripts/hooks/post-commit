@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Prevent infinite recursion when re-index.sh commits updated index/dependency files
+if [[ "${REINDEX_HOOK_RUNNING:-0}" == "1" ]]; then
+    exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SUPER_ROOT="$(git rev-parse --show-superproject-working-tree 2>/dev/null || true)"
+
+if [[ -n "${SUPER_ROOT}" ]]; then
+    HOOK_SCRIPT="${SUPER_ROOT}/.git/hooks/re-index.sh"
+else
+    HOOK_SCRIPT="${REPO_ROOT}/.git/hooks/re-index.sh"
+fi
+
+if [[ -x "${HOOK_SCRIPT}" ]]; then
+    export REINDEX_HOOK_RUNNING=1
+    "${HOOK_SCRIPT}"
+else
+    printf 'WARN: re-index.sh not found or not executable at %s\n' "${HOOK_SCRIPT}" >&2
+fi

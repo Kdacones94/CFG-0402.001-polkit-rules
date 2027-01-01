@@ -7,12 +7,13 @@
 # Description: Deploys a scoped polkit status rule and audits /etc/polkit-1/rules.d for broad Result.YES grants.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0402.001"
 readonly ENV_FILE="/etc/default/CFG-0402.001-polkit-rules"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(polkitd gawk coreutils grep systemd)
 
 # --- Global Variables ---

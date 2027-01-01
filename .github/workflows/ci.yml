@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: ShellCheck and Bats
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck, Bats, and fakeroot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends shellcheck bats fakeroot
+
+      - name: Run ShellCheck on all shell scripts
+        run: |
+          shellcheck -x bin/CFG-0402.001-polkit-rules.sh scripts/hooks/post-commit
+
+      - name: Run Bats test suite
+        run: |
+          bats tests/
